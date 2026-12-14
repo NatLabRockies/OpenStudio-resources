@@ -48,7 +48,7 @@ for i, space in enumerate(spaces):
         steam_eq.setMultiplier(1.0)
         steam_eq.setEndUseSubcategory("Laundry")
         steam_eq.setSpace(space)
-        steam_eq.setName("#{space.name()} Steam Equipment")
+        steam_eq.setName(f"{space.name()} Steam Equipment")
 
     elif i == 1:
         gas_def = openstudio.model.GasEquipmentDefinition(model)
@@ -64,7 +64,7 @@ for i, space in enumerate(spaces):
         gas_eq.setMultiplier(1.0)
         gas_eq.setEndUseSubcategory("Cooking")
         gas_eq.setSpace(space)
-        gas_eq.setName("#{space.name()} Gas Equipment")
+        gas_eq.setName(f"{space.name()} Gas Equipment")
 
     elif i == 2:
         hw_def = openstudio.model.HotWaterEquipmentDefinition(model)
@@ -82,7 +82,7 @@ for i, space in enumerate(spaces):
         hw_eq.setEndUseSubcategory("Dishwashing")
 
         hw_eq.setSpace(space)
-        hw_eq.setName("#{space.name()} HotWater Equipment")
+        hw_eq.setName(f"{space.name()} HotWater Equipment")
 
     elif i == 3:
         other_def = openstudio.model.OtherEquipmentDefinition(model)
@@ -104,7 +104,7 @@ for i, space in enumerate(spaces):
             other_eq.setFuelType("Propane")
 
         other_eq.setSpace(space)
-        other_eq.setName("#{space.name()} Other Equipment")
+        other_eq.setName(f"{space.name()} Other Equipment")
 
     elif i == 4:
         luminaire_def = openstudio.model.LuminaireDefinition(model)
@@ -121,7 +121,7 @@ for i, space in enumerate(spaces):
         luminaire_eq.setEndUseSubcategory("Luminaires")
 
         luminaire_eq.setSpace(space)
-        luminaire_eq.setName("#{space.name()} Luminaire")
+        luminaire_eq.setName(f"{space.name()} Luminaire")
 
 
 # save the OpenStudio model (.osm)

@@ -1159,6 +1159,6 @@ class BaselineModel(openstudio.model.Model):
 
         # Rename thermostats
         [
-            t.setName("{t.thermalZone().get().nameString()} ThermostatSetpointDualSetpoint")
+            t.setName(f"{t.thermalZone().get().nameString()} ThermostatSetpointDualSetpoint")
             for t in self.getThermostatSetpointDualSetpoints()
         ]

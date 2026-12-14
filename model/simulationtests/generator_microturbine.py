@@ -339,7 +339,7 @@ water_use_connection = (
 water_use_equipment = water_use_connection.waterUseEquipment()[0]
 water_equip_def = water_use_equipment.waterUseEquipmentDefinition()
 water_equip_def.setPeakFlowRate(openstudio.convert(gpm, "gal/min", "m^3/s").get())
-water_equip_def.setName("Service Water Use Def #{gpm.round(1)} gal/min")
+water_equip_def.setName(f"Service Water Use Def {round(gpm, 1)} gal/min")
 
 ###############################################################################
 # If you want to compare it to the base case (without the microturbine)
@@ -376,7 +376,7 @@ if not base_case:
     operation.addEquipment(mchpHR)
     # Then the waterheater
     operation.addEquipment(waterheater)
-    operation.setName("#{mixed_swh_loop.name()} PlantEquipmentOperationHeatingLoad")
+    operation.setName(f"{mixed_swh_loop.name()} PlantEquipmentOperationHeatingLoad")
     mixed_swh_loop.setPlantEquipmentOperationHeatingLoad(operation)
 
     # Create an ELCD, and add the cogen on it

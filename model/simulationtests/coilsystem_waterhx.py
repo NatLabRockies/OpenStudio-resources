@@ -58,22 +58,22 @@ if openstudio.VersionString(openstudio.openStudioVersion()) >= openstudio.Versio
     hx.assignHistoricalEffectivenessCurves()
 
 # Rename some nodes and such, for ease of debugging
-airloop.supplyInletNode().setName("#{airloop.name()} Supply Inlet Node")
-airloop.supplyOutletNode().setName("#{airloop.name()} Supply Outlet Node")
-airloop.mixedAirNode().get().setName("#{airloop.name()} Mixed Air Node")
-coil_system.outletModelObject().get().to_Node().get().setName("#{airloop.name()} HX Outlet to Heating Coil Inlet Node")
+airloop.supplyInletNode().setName(f"{airloop.name()} Supply Inlet Node")
+airloop.supplyOutletNode().setName(f"{airloop.name()} Supply Outlet Node")
+airloop.mixedAirNode().get().setName(f"{airloop.name()} Mixed Air Node")
+coil_system.outletModelObject().get().to_Node().get().setName(f"{airloop.name()} HX Outlet to Heating Coil Inlet Node")
 
-water_coil.waterInletModelObject().get().setName("#{water_coil.name()} Water Inlet Node")
-water_coil.waterOutletModelObject().get().setName("#{water_coil.name()} Water Outlet Node")
-water_coil.controllerWaterCoil().get().setName("#{water_coil.name()} Controller")
+water_coil.waterInletModelObject().get().setName(f"{water_coil.name()} Water Inlet Node")
+water_coil.waterOutletModelObject().get().setName(f"{water_coil.name()} Water Outlet Node")
+water_coil.controllerWaterCoil().get().setName(f"{water_coil.name()} Controller")
 
 heating_coil = (
     airloop.supplyComponents(openstudio.model.CoilHeatingWater.iddObjectType())[0].to_CoilHeatingWater().get()
 )
-heating_coil.waterInletModelObject().get().setName("#{airloop.name()} Heating Coil Water Inlet Node")
-heating_coil.waterOutletModelObject().get().setName("#{airloop.name()} Heating Coil Water Outlet Node")
-heating_coil.controllerWaterCoil().get().setName("#{airloop.name()} Heating Coil Controller")
-heating_coil.airOutletModelObject().get().setName("#{airloop.name()} Heating Coil Air Outlet to Fan Inlet Node")
+heating_coil.waterInletModelObject().get().setName(f"{airloop.name()} Heating Coil Water Inlet Node")
+heating_coil.waterOutletModelObject().get().setName(f"{airloop.name()} Heating Coil Water Outlet Node")
+heating_coil.controllerWaterCoil().get().setName(f"{airloop.name()} Heating Coil Controller")
+heating_coil.airOutletModelObject().get().setName(f"{airloop.name()} Heating Coil Air Outlet to Fan Inlet Node")
 
 # save the OpenStudio model (.osm)
 m.save_openstudio_osm(osm_save_directory=None, osm_name="in.osm")

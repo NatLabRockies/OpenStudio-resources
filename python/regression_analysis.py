@@ -768,7 +768,7 @@ def parse_end_use(out_osw_path, throw_if_path_none=True):
             return np.nan
     status = _parse_success(data)
     if status != "Success":
-        raise ("Simulation failed for #{out_osw_path}")
+        raise RuntimeError(f"Simulation failed for {out_osw_path}")
 
     os_result = _get_os_results(data, out_osw_path)
     if os_result is None:

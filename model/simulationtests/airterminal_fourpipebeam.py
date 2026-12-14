@@ -93,21 +93,21 @@ for z in zones:
 
     # Create a cooling coil, and add it to the ChW Loop
     cc = openstudio.model.CoilCoolingFourPipeBeam(m)
-    cc.setName("#{z.name()} ATU FourPipeBeam Cooling Coil")
+    cc.setName(f"{z.name()} ATU FourPipeBeam Cooling Coil")
     # Set the curve with the above table
     cc.setBeamCoolingCapacityChilledWaterFlowModificationFactorCurve(coolCapModFuncOfWaterFlow)
     p_chw.addDemandBranchForComponent(cc)
 
     # Create a heating coil, and add it to the HW Loop
     hc = openstudio.model.CoilHeatingFourPipeBeam(m)
-    hc.setName("#{z.name()} ATU FourPipeBeam Heating Coil")
+    hc.setName(f"{z.name()} ATU FourPipeBeam Heating Coil")
     p_hw.addDemandBranchForComponent(hc)
 
     atu = openstudio.model.AirTerminalSingleDuctConstantVolumeFourPipeBeam(m, cc, hc)
-    atu.setName("#{z.name()} ATU FourPipeBeam")
+    atu.setName(f"{z.name()} ATU FourPipeBeam")
     air_loop.addBranchForZone(z, atu.to_StraightComponent())
 
-    z.zoneAirNode().setName("#{z.name()} Zone Air Node")
+    z.zoneAirNode().setName(f"{z.name()} Zone Air Node")
 
 
 # All setters:

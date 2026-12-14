@@ -51,7 +51,7 @@ def create_condenser_loop(model):
 # @return [openstudio.model.AirLoopHVACUnitarySystem] the unitary
 def create_unitary_on_airloophvac(model, zone):
     airloop = zone.airLoopHVAC().get()
-    airloop.setName("AirLoopHVAC for #{zone.name()}")
+    airloop.setName(f"AirLoopHVAC for {zone.name()}")
 
     unitary = openstudio.model.AirLoopHVACUnitarySystem(model)
     unitary.setControllingZoneorThermostatLocation(zone)

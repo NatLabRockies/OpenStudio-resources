@@ -43,7 +43,7 @@ for i, space in enumerate(spaces):
 
         it_equipment = openstudio.model.ElectricEquipmentITEAirCooled(it_equipment_def)
         it_equipment.setSpace(space)
-        it_equipment.setName("#{space.name()} IT equipment 1")
+        it_equipment.setName(f"{space.name()} IT equipment 1")
         it_equipment_def.setDesignPowerInputCalculationMethod("Watts/Area", it_equipment.floorArea())
 
     elif i == 1:
@@ -90,7 +90,7 @@ for i, space in enumerate(spaces):
 
         it_equipment = openstudio.model.ElectricEquipmentITEAirCooled(it_equipment_def)
         it_equipment.setSpace(space)
-        it_equipment.setName("#{space.name()} IT equipment 2")
+        it_equipment.setName(f"{space.name()} IT equipment 2")
 
         it_equipment.setDesignPowerInputSchedule(model.alwaysOnDiscreteSchedule())
         it_equipment.setMultiplier(2.0)

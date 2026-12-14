@@ -122,7 +122,7 @@ class PerformanceTester:
         Extract the openstudio.tar.gz sdk to same path
         """
         if not tar_gz_file.exists():
-            raise OSError("tar.gz file '{tar_gz_file}' does not exists!")
+            raise OSError(f"tar.gz file '{tar_gz_file}' does not exists!")
         self.logger.debug(f"Extracting {tar_gz_file} to {self.base_dir_path}")
         tar_file = tarfile.open(tar_gz_file)
         tar_file.extractall(self.base_dir_path)
