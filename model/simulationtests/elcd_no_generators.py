@@ -60,7 +60,7 @@ elcd.setInverter(inverter)
 # We will model a 200 kWh battery with 100 kW charge/discharge power
 storage = openstudio.model.ElectricLoadCenterStorageSimple(model)
 
-z.setName("#{z.name()} With Battery")
+z.setName(f"{z.name()} With Battery")
 storage.setThermalZone(z)
 # Showcase its attribute setters
 storage.setRadiativeFractionforZoneHeatGains(0.1)

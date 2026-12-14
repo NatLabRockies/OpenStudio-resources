@@ -52,9 +52,9 @@ vrf.setMinimumHeatPumpPartLoadRatio(0.5)
 
 def name_vrf_terminal(vrf_terminal, name):
     vrf_terminal.setName(name)
-    vrf_terminal.coolingCoil().get().setName("#{name} CC")
-    vrf_terminal.heatingCoil().get().setName("#{name} HC")
-    vrf_terminal.supplyAirFan().setName("#{name} Fan")
+    vrf_terminal.coolingCoil().get().setName(f"{name} CC")
+    vrf_terminal.heatingCoil().get().setName(f"{name} HC")
+    vrf_terminal.supplyAirFan().setName(f"{name} Fan")
 
 
 for i, z in enumerate(zones):

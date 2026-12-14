@@ -90,8 +90,8 @@ for coil in model.getCoilHeatingWaters():
 a = sorted(model.getAirLoopHVACs(), key=lambda c: c.nameString())[0]
 for z in a.thermalZones():
     atu = z.equipment()[0].to_AirTerminalSingleDuctVAVReheat().get()
-    atu.setName("#{z.name()} ATU VAV Reheat")
-    atu.reheatCoil().setName("#{z.name()} ATU Reheat HW Coil")
+    atu.setName(f"{z.name()} ATU VAV Reheat")
+    atu.reheatCoil().setName(f"{z.name()} ATU Reheat HW Coil")
 
 
 # Rename nodes
@@ -102,35 +102,35 @@ model.rename_loop_nodes()
 
 # Supply = cooling
 central_hp.supplyInletModelObject().get().setName(
-    "#{central_hp.coolingPlantLoop().get().name()} Supply Side #{central_hp.name()} Inlet Node"
+    f"{central_hp.coolingPlantLoop().get().name()} Supply Side {central_hp.name()} Inlet Node"
 )
 central_hp.supplyOutletModelObject().get().setName(
-    "#{central_hp.coolingPlantLoop().get().name()} Supply Side #{central_hp.name()} Outlet Node"
+    f"{central_hp.coolingPlantLoop().get().name()} Supply Side {central_hp.name()} Outlet Node"
 )
 
 # Demand = Source (Condenser)
 central_hp.demandInletModelObject().get().setName(
-    "#{central_hp.sourcePlantLoop().get().name()} Demand Side #{central_hp.name()} Inlet Node"
+    f"{central_hp.sourcePlantLoop().get().name()} Demand Side {central_hp.name()} Inlet Node"
 )
 central_hp.demandOutletModelObject().get().setName(
-    "#{central_hp.sourcePlantLoop().get().name()} Demand Side #{central_hp.name()} Outlet Node"
+    f"{central_hp.sourcePlantLoop().get().name()} Demand Side {central_hp.name()} Outlet Node"
 )
 
 # tertiary = heating
 central_hp.tertiaryInletModelObject().get().setName(
-    "#{central_hp.heatingPlantLoop().get().name()} Supply Side #{central_hp.name()} Inlet Node"
+    f"{central_hp.heatingPlantLoop().get().name()} Supply Side {central_hp.name()} Inlet Node"
 )
 central_hp.tertiaryOutletModelObject().get().setName(
-    "#{central_hp.heatingPlantLoop().get().name()} Supply Side #{central_hp.name()} Outlet Node"
+    f"{central_hp.heatingPlantLoop().get().name()} Supply Side {central_hp.name()} Outlet Node"
 )
 
 # Rename Zone Air Nodes
 for z in model.getThermalZones():
-    z.zoneAirNode().setName("#{z.name()} Zone Air Node")
+    z.zoneAirNode().setName(f"{z.name()} Zone Air Node")
 
 # Rename thermostats
 for t in model.getThermostatSetpointDualSetpoints():
-    t.setName("#{t.thermalZone().get().name()} ThermostatSetpointDualSetpoint")
+    t.setName(f"{t.thermalZone().get().name()} ThermostatSetpointDualSetpoint")
 
 # Rename ATU "Air Outlet Node Name", not sure how
 nodes = [n for n in model.getNodes() if n.nameString().startswith("Node ")]
@@ -141,12 +141,12 @@ for n in nodes:
     atu = n.inletModelObject().get().to_AirTerminalSingleDuctVAVReheat()
     if atu.is_initialized():
         atu = atu.get()
-        n.setName("#{atu.name()} Air Outlet Node")
+        n.setName(f"{atu.name()} Air Outlet Node")
 
     zone = n.inletModelObject().get().to_ThermalZone()
     if zone.is_initialized():
         zone = zone.get()
-        n.setName("#{zone.name()} Return Air Node")
+        n.setName(f"{zone.name()} Return Air Node")
 
     if n.outletModelObject().empty():
         continue
@@ -154,12 +154,12 @@ for n in nodes:
     atu = n.outletModelObject().get().to_AirTerminalSingleDuctVAVReheat()
     if atu.is_initialized():
         atu = atu.get()
-        n.setName("#{atu.name()} Air Inlet Node")
+        n.setName(f"{atu.name()} Air Inlet Node")
 
 
 for fan in model.getFanVariableVolumes():
-    fan.inletModelObject().get().to_Node().get().setName("#{fan.name()} Inlet Node")
-    fan.outletModelObject().get().to_Node().get().setName("#{fan.name()} Outlet Node")
+    fan.inletModelObject().get().to_Node().get().setName(f"{fan.name()} Inlet Node")
+    fan.outletModelObject().get().to_Node().get().setName(f"{fan.name()} Outlet Node")
 
 
 ########################### Request output variables ##########################
@@ -205,7 +205,7 @@ if add_out_vars:
 
     for i in range(n_chiller_heater):
         for varname in chiller_heater_perf_vars:
-            outvar = openstudio.model.OutputVariable("#{varname} #{i + 1}", model)
+            outvar = openstudio.model.OutputVariable(f"{varname} {i + 1}", model)
             outvar.setReportingFrequency(freq)
 
 

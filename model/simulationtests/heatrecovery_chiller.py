@@ -48,7 +48,7 @@ cooling_loop.setName("ChW Loop")
 heat_recovery_loop = openstudio.model.PlantLoop(model)
 heat_recovery_loop.setName("HeatRecovery Loop")
 hr_pump = openstudio.model.PumpVariableSpeed(model)
-hr_pump.setName("#{heat_recovery_loop.nameString()} VSD Pump")
+hr_pump.setName(f"{heat_recovery_loop.nameString()} VSD Pump")
 hr_pump.addToNode(heat_recovery_loop.supplyInletNode())
 
 hr_spm_sch = openstudio.model.ScheduleRuleset(model)

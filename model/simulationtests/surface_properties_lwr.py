@@ -42,7 +42,7 @@ surface = surfaces[0]
 subSurface = surface.subSurfaces()[0]
 
 localEnv = openstudio.model.SurfacePropertyLocalEnvironment(surface)
-localEnv.setName("#{surface.nameString()} LocalEnv")
+localEnv.setName(f"{surface.nameString()} LocalEnv")
 
 externalShadingSch = openstudio.model.ScheduleConstant(model)
 localEnv.setExternalShadingFractionSchedule(externalShadingSch)
@@ -64,7 +64,7 @@ assert surface.surfacePropertyLocalEnvironment().get() == localEnv
 assert len(model.getSurfacePropertyLocalEnvironments()) == 1
 
 localEnv = openstudio.model.SurfacePropertyLocalEnvironment(surface)
-localEnv.setName("#{surface.nameString()} LocalEnv")
+localEnv.setName(f"{surface.nameString()} LocalEnv")
 assert len(model.getSurfacePropertyLocalEnvironments()) == 1
 # as you can see, this one does NOT have an external shading fraction schedule
 assert not localEnv.externalShadingFractionSchedule().is_initialized()
@@ -72,7 +72,7 @@ assert not localEnv.externalShadingFractionSchedule().is_initialized()
 ###############################################################################
 
 s_sp = openstudio.model.SurfacePropertySurroundingSurfaces(model)
-s_sp.setName("#{surface.nameString()} SrdSurfs")
+s_sp.setName(f"{surface.nameString()} SrdSurfs")
 # Assign it to the SurfaceProperty:LocalEnvironment
 localEnv.setSurfacePropertySurroundingSurfaces(s_sp)
 
@@ -157,10 +157,10 @@ assert g2.temperatureSchedule() == tempSch1
 
 # Now add one for the SubSurface as well
 sslocalEnv = openstudio.model.SurfacePropertyLocalEnvironment(subSurface)
-sslocalEnv.setName("#{subSurface.nameString()} LocalEnv")
+sslocalEnv.setName(f"{subSurface.nameString()} LocalEnv")
 
 ss_sp = openstudio.model.SurfacePropertySurroundingSurfaces(model)
-ss_sp.setName("#{subSurface.nameString()} SrdSurfs")
+ss_sp.setName(f"{subSurface.nameString()} SrdSurfs")
 # Assign it to the SurfaceProperty:LocalEnvironment
 sslocalEnv.setSurfacePropertySurroundingSurfaces(ss_sp)
 

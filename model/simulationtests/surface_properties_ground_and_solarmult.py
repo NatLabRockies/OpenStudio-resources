@@ -67,10 +67,10 @@ assert spism.subSurface() == subSurface
 ###############################################################################
 
 localEnv = openstudio.model.SurfacePropertyLocalEnvironment(surface)
-localEnv.setName("#{surface.nameString()} LocalEnv")
+localEnv.setName(f"{surface.nameString()} LocalEnv")
 
 spigs = openstudio.model.SurfacePropertyGroundSurfaces(model)
-spigs.setName("#{surface.nameString()} GndSurfs")
+spigs.setName(f"{surface.nameString()} GndSurfs")
 localEnv.setSurfacePropertyGroundSurfaces(spigs)
 
 grassTempSch = openstudio.model.ScheduleConstant(model)
@@ -170,15 +170,15 @@ assert g2.reflectanceSchedule().get() == parkingReflSch
 
 # Now add one for the SubSurface as well
 sslocalEnv = openstudio.model.SurfacePropertyLocalEnvironment(subSurface)
-sslocalEnv.setName("#{subSurface.nameString()} LocalEnv")
+sslocalEnv.setName(f"{subSurface.nameString()} LocalEnv")
 
 sspigs = openstudio.model.SurfacePropertyGroundSurfaces(model)
-sspigs.setName("#{subSurface.nameString()} GndSurfs")
+sspigs.setName(f"{subSurface.nameString()} GndSurfs")
 # Assign it to the SurfaceProperty:LocalEnvironment
 sslocalEnv.setSurfacePropertyGroundSurfaces(sspigs)
 
 # We don't define the schedules
-sspigs.addGroundSurfaceGroup("#{subSurface.nameString()} Gnd", 0.3)
+sspigs.addGroundSurfaceGroup(f"{subSurface.nameString()} Gnd", 0.3)
 
 # save the OpenStudio model (.osm)
 model.save_openstudio_osm(osm_save_directory=None, osm_name="in.osm")
